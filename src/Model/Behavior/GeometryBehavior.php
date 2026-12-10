@@ -6,7 +6,7 @@ namespace Chialab\Geometry\Model\Behavior;
 use Cake\Database\Expression\FunctionExpression;
 use Cake\Database\Expression\QueryExpression;
 use Cake\ORM\Behavior;
-use Cake\ORM\Query;
+use Cake\ORM\Query\SelectQuery;
 use Chialab\Geometry\Geometry;
 use RuntimeException;
 
@@ -41,11 +41,11 @@ class GeometryBehavior extends Behavior
     /**
      * Find an object by its geometrical properties.
      *
-     * @param \Cake\ORM\Query $query Query object instance.
+     * @param \Cake\ORM\Query\SelectQuery $query Query object instance.
      * @param array $options Filter options.
-     * @return \Cake\ORM\Query
+     * @return \Cake\ORM\Query\SelectQuery
      */
-    public function findGeo(Query $query, array $options): Query
+    public function findGeo(SelectQuery $query, array $options): SelectQuery
     {
         $options = array_intersect_key($options, array_flip(['intersects', 'within', 'contains']));
 
